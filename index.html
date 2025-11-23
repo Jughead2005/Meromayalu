@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Header Parallax */
+    header.parallax {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-image: url('Dami/header.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    header.parallax::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    header h1, header p {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 4.8rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 10px;
+      animation: fadeSlide 2s ease forwards;
+    }
+
+    .subtext {
+      font-size: 1.6rem;
+      opacity: 0.85;
+      max-width: 800px;
+      animation: fadeSlide 2.6s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .gallery img,
+    .gallery video {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(255, 255, 255, 0.12);
+      transform: scale(0.97);
+      transition: 0.4s ease;
+      display: block;
+      backdrop-filter: none !important; /* FIX BLACK SCREEN */
+    }
+
+    .gallery img:hover,
+    .gallery video:hover {
+      transform: scale(1);
+      box-shadow: 0 20px 50px rgba(255, 255, 255, 0.18);
+    }
+
+    .romantic-section {
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: 1.6rem;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    .romantic-section h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff7ce5, #ffd2fa);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .quote-section p {
+      font-size: 2.2rem;
+      margin: 20px 0;
+      opacity: 0.9;
+      font-weight: 300;
+      background: linear-gradient(90deg, #fff, #ffb8e8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 1s ease;
+    }
+
+    .visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      padding: 50px;
+      text-align: center;
+      opacity: 0.55;
+      font-size: 0.95rem;
+      margin-top: 80px;
+      letter-spacing: 1px;
+    }
+
+    .love-title {
+      background: linear-gradient(90deg, #ff9df2, #ffd7f9, #ff8ad8);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 25px rgba(255, 150, 220, 0.35);
+    }
+
+    .romantic-video {
+      border-radius: 24px;
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 0 40px rgba(255, 150, 220, 0.35), 0 0 70px rgba(255, 100, 200, 0.25);
+      border: 2px solid rgba(255, 180, 230, 0.4);
+      transition: 0.8s ease;
+    }
+
+    .romantic-video:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 60px rgba(255, 150, 220, 0.55), 0 0 100px rgba(255, 110, 200, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <audio autoplay loop hidden>
+    <source src="Dami/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <header class="parallax">
+    <h1 class="love-title">I Love You, Budi ❤️</h1>
+    <p class="subtext">Every heartbeat, every moment, every breath whispers your name. This is for you, my love.</p>
+  </header>
+
+  <section class="fade-in">
+    <h2>Our Beautiful Memories</h2>
+    <div class="gallery">
+
+      <img src="Budi.jpg" alt="Photo 1" />
+      <img src="Budi1.jpg" alt="Photo 2" />
+      <img src="Budi2.jpg" alt="Photo 3" />
+      <img src="Hami.jpg" alt="Photo 4" />
+      <img src="Maya.jpg" alt="Photo 5" />
+
+
+      <video controls class="romantic-video">
+        <source src="Baby.mp4" type="video/mp4" />
+      </video>
+
+    </div>
+  </section>
+
+  <section class="fade-in romantic-section">
+    <h2>Why I Love You</h2>
+    <p>You are my peace, my joy, and the softest part of my heart. I fall for you again every day.</p>
+  </section>
+
+  <section class="fade-in romantic-section">
+    <h2>Our Story</h2>
+    <p>From the moment our paths crossed, everything changed. You made the world brighter, warmer, and more beautiful.</p>
+  </section>
+
+  <section class="fade-in romantic-section quote-section">
+    <h2>Forever Quotes</h2>
+    <p>"In your eyes, I found my home. In your heart, I found my forever."</p>
+    <p>"You are my favorite place to be."</p>
+    <p>"Every moment with you feels like magic."</p>
+  </section>
+
+  <div class="footer">Made with eternal love. © 2025</div>
+
+  <script>
+    const elements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    elements.forEach(el => observer.observe(el));
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      document.querySelector('.parallax').style.backgroundPositionY = -(scrolled * 0.3) + 'px';
+    });
+  </script>
+
+</body>
+</html>
